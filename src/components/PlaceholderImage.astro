@@ -1,0 +1,14 @@
+---
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = "Photo to be added", class: className = "" } = Astro.props;
+---
+
+<div
+  class={`flex items-center justify-center border border-dashed border-line bg-paper text-body/60 ${className}`}
+>
+  <span class="px-4 text-center text-sm">{label}</span>
+</div>

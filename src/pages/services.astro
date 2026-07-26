@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const services = [
+  {
+    slug: "energy",
+    name: "Energy",
+    items: [
+      "Solar equipment supply",
+      "Solar installation — government & private",
+    ],
+  },
+  {
+    slug: "construction",
+    name: "Construction",
+    items: ["New construction — government & private"],
+  },
+  {
+    slug: "supply-chain",
+    name: "Supply Chain",
+    items: [
+      "Medical equipment",
+      "Government school furniture",
+      "Other supply categories",
+    ],
+  },
+  {
+    slug: "renovation",
+    name: "Renovation",
+    items: ["Renovation & upgrade work — government & private"],
+  },
+];
+---
+
+<Layout title="Services" description="Services offered by BuildNest — Infra & Suppliers Private Limited.">
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+      Our Services
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-body">
+      BuildNest's work spans four core sectors — energy, construction, supply
+      chain, and renovation — delivered under both government and private
+      contracts.
+    </p>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map((service) => (
+          <div id={service.slug} class="scroll-mt-24 rounded-lg border border-line bg-paper p-6">
+            <p class="text-lg font-semibold text-navy dark:text-amber">{service.name}</p>
+            <ul class="mt-4 space-y-2 text-sm text-body">
+              {service.items.map((item) => (
+                <li>&bull; {item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

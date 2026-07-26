@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import PlaceholderImage from "./PlaceholderImage.astro";
+
+interface Props {
+  slug: string;
+  alt: string;
+  class?: string;
+  position?: string;
+  zoom?: number;
+  zoomOrigin?: string;
+  eager?: boolean;
+}
+
+const {
+  slug,
+  alt,
+  class: className = "",
+  position,
+  zoom,
+  zoomOrigin,
+  eager = false,
+} = Astro.props;
+
+// zoom magnifies the photo around zoomOrigin (for face crops from full-body
+// shots). The caller must clip the overflow — wrap in `overflow-hidden`.
+const styles = [];
+if (position) styles.push(`object-position: ${position}`);
+if (zoom) {
+  styles.push(`transform: scale(${zoom})`);
+  styles.push(`transform-origin: ${zoomOrigin ?? "center"}`);
+}
+const style = styles.length ? styles.join("; ") : undefined;
+
+const photoModules = import.meta.glob("../assets/founders/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+});
+
+const photoEntry = Object.entries(photoModules).find(([path]) =>
+  path.includes(`/${slug}.`),
+);
+const photo = photoEntry
+  ? (photoEntry[1] as { default: ImageMetadata }).default
+  : null;
+---
+
+{
+  photo ? (
+    <Image
+      src={photo}
+      alt={alt}
+      class={className}
+      style={style}
+      widths={[320, 640, 960]}
+      sizes="(min-width: 640px) 320px, 50vw"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : "auto"}
+    />
+  ) : (
+    <PlaceholderImage label="Founder photo" class={className} />
+  )
+}

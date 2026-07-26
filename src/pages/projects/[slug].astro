@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PlaceholderImage from "../../components/PlaceholderImage.astro";
+import ProjectSlideshow from "../../components/ProjectSlideshow.astro";
+import ProjectLightbox from "../../components/ProjectLightbox.astro";
+import { projects } from "../../data/projects.js";
+import { getProjectPhotos } from "../../lib/projectPhotos.js";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const photos = getProjectPhotos(project.slug);
+---
+
+<Layout
+  title={project.name}
+  description={`${project.name} — ${project.location}. ${project.department}.`}
+>
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <a href="/projects" class="text-sm font-semibold text-navy hover:underline dark:text-amber">
+      &larr; Back to Projects
+    </a>
+
+    <div class="mt-6">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+          {project.name}
+        </h1>
+        {
+          project.status && (
+            <span class="rounded-full bg-navy px-3 py-1 text-xs font-semibold text-white dark:bg-amber">
+              {project.status}
+            </span>
+          )
+        }
+      </div>
+      <p class="mt-2 text-body">
+        {project.location} &middot; {project.department}
+        {project.tenure && <> &middot; FY {project.tenure}</>}
+      </p>
+      {project.description && <p class="mt-4 max-w-3xl text-body">{project.description}</p>}
+    </div>
+
+    {
+      photos.length > 0 ? (
+        <ProjectSlideshow
+          photos={photos}
+          alt={`${project.name}, ${project.location}`}
+          class="mt-10 h-[50vh] min-h-[320px] w-full rounded-lg md:h-[60vh]"
+        />
+      ) : (
+        <PlaceholderImage label="Project photos to be added" class="mt-10 aspect-video w-full" />
+      )
+    }
+  </section>
+
+  {photos.length > 0 && <ProjectLightbox project={project} photos={photos} />}
+</Layout>

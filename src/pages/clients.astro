@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PlaceholderImage from "../components/PlaceholderImage.astro";
+
+const placeholderClients = [1, 2, 3, 4, 5, 6, 7, 8];
+---
+
+<Layout title="Clients & Partners" description="Organizations BuildNest has worked with.">
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+      Clients &amp; Partners
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-body">
+      Organizations and departments BuildNest has worked with — to be
+      populated once names and logos are shared.
+    </p>
+
+    <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+      {
+        placeholderClients.map((i) => (
+          <PlaceholderImage label="Client logo" class="aspect-[3/2] rounded-md" />
+        ))
+      }
+    </div>
+  </section>
+</Layout>

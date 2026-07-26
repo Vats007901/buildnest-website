@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-ink: #101828;
+  --color-body: #384152;
+  --color-navy: #0f3a63;
+  --color-navy-dark: #0a2540;
+  --color-amber: #c8791f;
+  --color-amber-dark: #a8620f;
+  --color-paper: #f7f8fa;
+  --color-line: #e2e5ea;
+  /* Card/header surface — same as plain white in light mode, but themeable
+     so dark mode can lighten it off the page background (see .dark below)
+     without touching bg-navy/bg-navy-dark, which are already "dark" and stay
+     constant in both modes. */
+  --color-surface: #ffffff;
+  /* Deliberately not a theme swap: this is WhatsApp's own brand green, kept
+     off the navy/amber palette on purpose so the floating button and any
+     WhatsApp CTA stay instantly recognizable as "the WhatsApp button." */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1ebe5b;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+/* Dark mode is opt-in only (via the toggle in Nav.astro), never inferred
+   from the OS — the client wants the light design to stay the default look
+   regardless of a visitor's system preference. See ThemeToggle.astro and
+   the blocking init script in Layout.astro for how `.dark` gets applied. */
+.dark {
+  --color-ink: #eef2f8;
+  --color-body: #a9b8cd;
+  --color-paper: #10233d;
+  --color-line: #2c4568;
+  --color-surface: #16304f;
+}
+
+body {
+  color: var(--color-body);
+  font-family: var(--font-sans);
+}
+
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-pulse {
+    animation: none;
+  }
+}

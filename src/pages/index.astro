@@ -1,0 +1,244 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroSlideshow from "../components/HeroSlideshow.astro";
+import FounderPhoto from "../components/FounderPhoto.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { founders } from "../data/founders.js";
+import { projects } from "../data/projects.js";
+
+const featuredProjects = projects.slice(0, 3);
+
+const verticals = [
+  {
+    name: "Energy",
+    description:
+      "Solar equipment supply and installation for government and private sites.",
+    image: "/images/sector-energy.jpg",
+  },
+  {
+    name: "Construction",
+    description:
+      "New construction for government and private sector clients, built to last.",
+    image: "/images/sector-construction.jpg",
+  },
+  {
+    name: "Supply Chain",
+    description:
+      "Medical equipment, government school furniture, and other essential supply categories delivered under government and private contracts.",
+    image: "/images/sector-supply-chain.jpg",
+  },
+  {
+    name: "Renovation",
+    description:
+      "Renovation and upgrade work that restores and modernizes existing government and private infrastructure.",
+    image: "/images/sector-renovation.jpg",
+  },
+];
+
+const values = [
+  { name: "Safety", image: "/images/value-safety.jpg" },
+  { name: "Quality", image: "/images/value-quality.jpg" },
+  { name: "Timeliness", image: "/images/value-timeliness.jpg" },
+  { name: "Transparency", image: "/images/value-transparency.jpg" },
+];
+
+const sectorHighlights = [
+  { emoji: "⚡", label: "Energy" },
+  { emoji: "🏗️", label: "Construction" },
+  { emoji: "📦", label: "Supply Chain" },
+  { emoji: "🛠️", label: "Renovation" },
+];
+
+---
+
+<Layout title="Home">
+  <!-- Hero -->
+  <HeroSlideshow
+    alt="BuildNest completed project sites"
+    class="h-[70vh] min-h-[420px] w-full md:h-[80vh]"
+  />
+
+  <!-- Touching lives through engineering -->
+  <section class="bg-navy py-14 text-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-center text-2xl font-bold tracking-tight md:text-3xl">
+        Touching Lives Through Engineering
+      </h2>
+      <div class="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
+        {
+          sectorHighlights.map((item) => (
+            <div class="flex flex-col items-center gap-2 text-center">
+              <span class="text-3xl">{item.emoji}</span>
+              <p class="text-sm font-medium text-white/90">{item.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Company overview -->
+  <section class="mx-auto max-w-4xl px-6 py-20 text-center">
+    <h2 class="text-2xl font-bold tracking-tight text-ink md:text-3xl">
+      Built on Trust, Delivered with Precision
+    </h2>
+    <p class="mt-5 text-lg text-body">
+      BuildNest — Infra &amp; Suppliers Private Limited is a Champaran-based
+      company delivering government and private contracts across four core
+      sectors — energy, construction, supply chain, and renovation — with the
+      same standard of reliability on every project we take on.
+    </p>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="bg-paper py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-ink md:text-3xl">
+            Featured Projects
+          </h2>
+          <p class="mt-2 text-sm text-body/70">
+            A look at where BuildNest is currently at work.
+          </p>
+        </div>
+        <a href="/projects" class="text-sm font-semibold text-navy hover:underline dark:text-amber">
+          View All Projects &rarr;
+        </a>
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Business verticals -->
+  <section class="bg-navy py-20 text-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold tracking-tight md:text-3xl">
+          Driving Progress Across Every Sector We Serve
+        </h2>
+        <p class="mt-4 text-white/80">
+          BuildNest's work spans energy, construction, supply chain, and
+          renovation — each backed by the same commitment to quality and
+          reliability.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          verticals.map((vertical) => (
+            <div class="overflow-hidden rounded-lg border border-white/15 bg-white/5">
+              <img
+                src={vertical.image}
+                alt={vertical.name}
+                class="aspect-[4/3] w-full object-cover"
+                loading="lazy"
+              />
+              <div class="p-6">
+                <p class="text-sm text-white/75">{vertical.description}</p>
+                <p class="mt-3 text-lg font-semibold">{vertical.name}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Our commitment -->
+  <section class="bg-paper py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <div class="grid gap-10 md:grid-cols-[1fr_2fr] md:items-center">
+        <img
+          src="/images/hero-commitment.jpg"
+          alt="A BuildNest site worker at dusk"
+          class="aspect-square w-full rounded-2xl object-cover shadow-sm"
+          loading="lazy"
+        />
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-ink md:text-3xl">
+            Our Commitment
+          </h2>
+          <p class="mt-4 text-body">
+            At BuildNest, we are committed to delivering every contract —
+            government or private — with the same standard of quality,
+            safety, and reliability. Our work across energy, construction,
+            supply chain, and renovation is guided by transparency with our
+            partners and accountability in every delivery.
+          </p>
+          <p class="mt-4 text-body">
+            We pledge to communicate openly with the organizations we serve,
+            uphold safety on every site, and treat every project — large or
+            small — as a reflection of our name.
+          </p>
+        </div>
+      </div>
+      <div class="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        {
+          values.map((value) => (
+            <div class="flex flex-col items-center text-center">
+              <img
+                src={value.image}
+                alt={value.name}
+                class="aspect-square w-full max-w-40 rounded-2xl object-cover shadow-sm"
+                loading="lazy"
+              />
+              <p class="mt-4 font-semibold text-navy dark:text-amber">{value.name}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="bg-navy-dark py-20 text-center text-white">
+    <div class="mx-auto max-w-2xl px-6">
+      <h2 class="text-2xl font-bold tracking-tight md:text-3xl">
+        Partner With BuildNest for Your Next Project
+      </h2>
+      <a
+        href="/contact"
+        class="mt-8 inline-block rounded-full bg-amber px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-amber-dark"
+      >
+        Contact Us
+      </a>
+    </div>
+  </section>
+
+  <!-- Meet the founders -->
+  <section id="founders" class="bg-paper py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-center text-2xl font-bold tracking-tight text-ink md:text-3xl">
+        Meet the Founders
+      </h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-3">
+        {
+          founders.map((founder) => (
+            <a
+              href={`/founders/${founder.slug}`}
+              class="group flex flex-col items-center rounded-lg border border-line bg-surface p-8 text-center transition-colors hover:border-navy dark:hover:border-amber"
+            >
+              <div class="aspect-square w-44 overflow-hidden rounded-full shadow-md sm:w-48">
+                <FounderPhoto
+                  slug={founder.slug}
+                  alt={founder.name}
+                  position={founder.avatarPosition}
+                  zoom={founder.avatarZoom}
+                  zoomOrigin={founder.avatarZoomOrigin}
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <p class="mt-5 text-lg font-semibold text-ink group-hover:text-navy dark:group-hover:text-amber">
+                {founder.name}
+              </p>
+              <p class="mt-1 text-sm text-body">{founder.role}</p>
+              <p class="mt-1 text-xs italic text-body/60">{founder.tagline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

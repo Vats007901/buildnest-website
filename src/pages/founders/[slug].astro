@@ -1,0 +1,55 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import FounderPhoto from "../../components/FounderPhoto.astro";
+import { founders } from "../../data/founders.js";
+
+export function getStaticPaths() {
+  return founders.map((founder) => ({
+    params: { slug: founder.slug },
+    props: { founder },
+  }));
+}
+
+const { founder } = Astro.props;
+---
+
+<Layout
+  title={founder.name}
+  description={`Meet ${founder.name}, ${founder.role} at BuildNest — Infra & Suppliers Private Limited.`}
+>
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <a href="/#founders" class="text-sm font-semibold text-navy hover:underline dark:text-amber">
+      &larr; Back to Home
+    </a>
+
+    <div class="mt-8 grid gap-10 sm:grid-cols-[1fr_2fr] sm:items-start">
+      <FounderPhoto
+        slug={founder.slug}
+        alt={founder.name}
+        eager
+        class="w-full rounded-lg shadow-md"
+      />
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+          {founder.name}
+        </h1>
+        <p class="mt-1 text-body">{founder.role}</p>
+        <p class="mt-1 text-sm italic text-body/60">{founder.tagline}</p>
+
+        <div class="mt-8">
+          <p class="text-sm font-semibold uppercase tracking-wide text-body/60">
+            About Their Work
+          </p>
+          <p class="mt-2 text-body">{founder.work}</p>
+        </div>
+
+        <div class="mt-6">
+          <p class="text-sm font-semibold uppercase tracking-wide text-body/60">
+            Education
+          </p>
+          <p class="mt-2 text-body">{founder.education}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

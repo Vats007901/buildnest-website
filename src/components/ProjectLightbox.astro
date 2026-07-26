@@ -1,0 +1,198 @@
+---
+// Fullscreen slideshow for a project's photos. Uses the native <dialog>
+// element (built-in focus trap, Esc-to-close, ::backdrop) instead of a
+// carousel library, matching the rest of the site's zero-dependency,
+// hand-rolled-JS approach (see HeroSlideshow.astro).
+//
+// Slides are lazy-loaded: <dialog> is display:none until opened, so the
+// large slide images never download until a visitor actually opens the
+// lightbox — opening the project detail page itself stays cheap.
+import { Image } from "astro:assets";
+
+interface Props {
+  project: { name: string; location: string; department: string };
+  photos: ImageMetadata[];
+}
+
+const { project, photos } = Astro.props;
+const caption = `${project.name} — ${project.location}`;
+---
+
+<dialog class="project-lightbox">
+  <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close">
+    &times;
+  </button>
+
+  {
+    photos.length > 1 && (
+      <>
+        <button type="button" class="lightbox-nav lightbox-prev" data-prev aria-label="Previous photo">
+          &larr;
+        </button>
+        <button type="button" class="lightbox-nav lightbox-next" data-next aria-label="Next photo">
+          &rarr;
+        </button>
+      </>
+    )
+  }
+
+  <div class="lightbox-track">
+    {
+      photos.map((photo, i) => (
+        <figure class="lightbox-slide" data-slide data-active={i === 0 ? "" : undefined}>
+          <Image
+            src={photo}
+            alt={`${project.name} photo ${i + 1}`}
+            widths={[640, 1024, 1600]}
+            sizes="90vw"
+            loading="lazy"
+            class="lightbox-image"
+          />
+          <figcaption class="lightbox-caption">{caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</dialog>
+
+<style>
+  .project-lightbox {
+    max-width: 92vw;
+    max-height: 92vh;
+    width: min(1100px, 92vw);
+    border: none;
+    border-radius: 0.75rem;
+    background: var(--color-navy-dark);
+    padding: 0;
+  }
+  .project-lightbox::backdrop {
+    background: rgb(10 20 35 / 0.85);
+  }
+  .lightbox-track {
+    position: relative;
+  }
+  .lightbox-slide {
+    display: none;
+    margin: 0;
+  }
+  .lightbox-slide[data-active] {
+    display: block;
+  }
+  .lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    background: black;
+  }
+  .lightbox-caption {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.875rem;
+    color: white;
+    opacity: 0.85;
+  }
+  .lightbox-close,
+  .lightbox-nav {
+    position: absolute;
+    z-index: 1;
+    border: none;
+    background: rgb(0 0 0 / 0.45);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .lightbox-nav {
+    top: 50%;
+    translate: 0 -50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    font-size: 1.25rem;
+  }
+  .lightbox-prev {
+    left: 0.75rem;
+  }
+  .lightbox-next {
+    right: 0.75rem;
+  }
+  .lightbox-close:hover,
+  .lightbox-nav:hover {
+    background: rgb(0 0 0 / 0.65);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>(".project-lightbox").forEach((dialog) => {
+    const slides = Array.from(dialog.querySelectorAll<HTMLElement>("[data-slide]"));
+    let current = 0;
+
+    function show(index: number) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.toggleAttribute("data-active", i === current));
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-open-lightbox]").forEach((trigger) => {
+      const open = () => {
+        const index = trigger.dataset.index !== undefined
+          ? Number(trigger.dataset.index)
+          : Number(trigger.dataset.current ?? 0);
+        show(index);
+        dialog.showModal();
+      };
+      trigger.addEventListener("click", open);
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+
+    dialog.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));
+    dialog.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
+    dialog.querySelector("[data-close-lightbox]")?.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") show(current + 1);
+      if (event.key === "ArrowLeft") show(current - 1);
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    dialog.addEventListener(
+      "touchstart",
+      (event) => {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener(
+      "touchend",
+      (event) => {
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        // Horizontal-dominant swipes only, so vertical scrolls don't flip slides.
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+          show(current + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true },
+    );
+  });
+</script>

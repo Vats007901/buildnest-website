@@ -1,0 +1,108 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const address =
+  "Vasant Vihar Hariwatika Chowk, Bettiah, West Champaran, Bihar - 845438";
+const phone = "918969157341";
+const greeting =
+  "Hi BuildNest, I'd like to know more about your services.";
+const whatsappHref = `https://wa.me/${phone}?text=${encodeURIComponent(greeting)}`;
+const mapsLinkHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+const mapsEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
+---
+
+<Layout title="Contact" description="Contact BuildNest — Infra & Suppliers Private Limited.">
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <h1 class="text-3xl font-bold tracking-tight text-ink md:text-4xl">
+      Contact Us
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-body">
+      Reach us directly — we typically respond fastest on WhatsApp or by phone.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href="tel:+918969157341"
+        class="inline-flex items-center gap-2 rounded-full bg-navy px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-navy-dark"
+      >
+        Call Now
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-whatsapp px-8 py-4 text-base font-semibold text-white transition-colors hover:bg-whatsapp-dark"
+      >
+        WhatsApp Us
+      </a>
+    </div>
+
+    <div class="mt-14 grid gap-10 md:grid-cols-2">
+      <div class="space-y-6">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-body/60">
+            Address
+          </p>
+          <p class="mt-1 text-ink">
+            Vasant Vihar Hariwatika Chowk, Bettiah, West Champaran, Bihar –
+            845438
+          </p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-body/60">
+            Phone
+          </p>
+          <a class="mt-1 block text-ink hover:text-navy dark:hover:text-amber" href="tel:+918969157341">
+            +91 89691 57341
+          </a>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-body/60">
+            Email
+          </p>
+          <a
+            class="mt-1 block text-ink hover:text-navy dark:hover:text-amber"
+            href="mailto:Buildnestpvtltb@gmail.com"
+          >
+            Buildnestpvtltb@gmail.com
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-4 border-t border-line pt-6 text-sm">
+          <a
+            href={mapsLinkHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-semibold text-navy hover:underline dark:text-amber"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path
+                d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 6.5 12 7 12.4.5-.4 7-7.15 7-12.4C18.5 5.36 15.14 2 12 2zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5z"
+              ></path>
+            </svg>
+            Find us on Google Maps
+          </a>
+          <a
+            href="mailto:Buildnestpvtltb@gmail.com"
+            class="inline-flex items-center gap-2 font-semibold text-navy hover:underline dark:text-amber"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path
+                d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.2.5 7.8 6.15L19.8 6H4.2zM4 8.1v10.4h16V8.1l-8 6.3-8-6.3z"
+              ></path>
+            </svg>
+            Email Us
+          </a>
+        </div>
+      </div>
+
+      <iframe
+        src={mapsEmbedSrc}
+        class="aspect-square w-full rounded-lg border border-line"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="BuildNest office location on Google Maps"
+      ></iframe>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,83 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+  alt: string;
+  class?: string;
+}
+
+const { alt, class: className = "" } = Astro.props;
+
+const heroModules = import.meta.glob("../assets/hero/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+});
+
+const heroImages = Object.keys(heroModules)
+  .sort()
+  .map((key) => (heroModules[key] as { default: ImageMetadata }).default);
+---
+
+<section class={`hero-slideshow relative overflow-hidden bg-navy-dark ${className}`}>
+  {
+    heroImages.map((img, i) => (
+      <div class="hero-slide absolute inset-0" data-active={i === 0 ? "" : undefined}>
+        <Image
+          src={img}
+          alt=""
+          aria-hidden="true"
+          class="hero-slide-bg absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-[.55]"
+          widths={[320, 640]}
+          sizes="100vw"
+          loading={i === 0 ? "eager" : "lazy"}
+        />
+        <Image
+          src={img}
+          alt={i === 0 ? alt : ""}
+          aria-hidden={i === 0 ? undefined : "true"}
+          class="hero-slide-fg relative h-full w-full object-contain"
+          widths={[640, 1024, 1600, 1920, 2400]}
+          sizes="100vw"
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : "auto"}
+        />
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .hero-slide {
+    opacity: 0;
+    transition: opacity 1.4s ease-in-out;
+  }
+  .hero-slide[data-active] {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const roots = document.querySelectorAll<HTMLElement>(".hero-slideshow");
+
+  roots.forEach((root) => {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>(".hero-slide"));
+    if (slides.length < 2) return;
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    let current = 0;
+    setInterval(() => {
+      const next = (current + 1) % slides.length;
+      slides[current].removeAttribute("data-active");
+      slides[next].setAttribute("data-active", "");
+      current = next;
+    }, 5000);
+  });
+</script>

@@ -1,0 +1,150 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+// Trimmed 2026-07-26 per client: nav shows Projects / Articles / Clients &
+// Partners (+ the Contact Us button). About/Services/Tools stay reachable
+// from the footer.
+const links = [
+  { href: "/projects", label: "Projects" },
+  { href: "/articles", label: "Articles" },
+  { href: "/clients", label: "Clients & Partners" },
+];
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string) {
+  return href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur dark:bg-navy-dark/95">
+  <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:px-6 lg:gap-6">
+    <!-- Brand lockup: graphic mark + name as real text (client request
+         2026-07-26: logo AND full name clearly visible on mobile + desktop).
+         logo-mark.png is the mark cropped out of the original logo.png —
+         swap the file when the client's edited logo arrives. -->
+    <a href="/" class="flex min-w-0 items-center gap-2.5 lg:gap-3">
+      <img
+        src="/images/logo-mark.png"
+        alt=""
+        class="h-10 w-auto shrink-0 sm:h-12 lg:h-14"
+      />
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="whitespace-nowrap text-lg font-extrabold tracking-tight text-navy dark:text-white sm:text-2xl lg:text-3xl">
+          BUILD<span class="text-amber">NEST</span>
+        </span>
+        <span class="whitespace-nowrap text-[9px] font-semibold uppercase tracking-wide text-body sm:text-xs lg:text-sm">
+          Infra &amp; Suppliers Pvt. Ltd.
+        </span>
+      </span>
+    </a>
+
+    <nav class="ml-auto hidden items-center gap-6 lg:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class={`text-sm font-medium transition-colors hover:text-navy dark:hover:text-amber ${
+              isActive(link.href) ? "text-navy dark:text-amber" : "text-body"
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 lg:ml-0">
+      <ThemeToggle />
+      <a
+        href="/contact"
+        class="hidden rounded-full bg-amber px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-dark lg:inline-block"
+      >
+        Contact Us
+      </a>
+      <button
+        id="mobile-menu-button"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-body transition-colors hover:bg-line/60 hover:text-navy dark:hover:bg-white/10 dark:hover:text-amber lg:hidden"
+      >
+        <svg
+          class="menu-icon-open h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg
+          class="menu-icon-close hidden h-6 w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    hidden
+    class="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-line lg:hidden"
+  >
+    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-6 py-4">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class={`rounded-md px-3 py-3 text-base font-medium transition-colors hover:bg-paper dark:hover:bg-white/5 ${
+              isActive(link.href) ? "text-navy dark:text-amber" : "text-body"
+            }`}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contact"
+        class="mt-3 rounded-full bg-amber px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-amber-dark"
+      >
+        Contact Us
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const button = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+
+  if (button && menu) {
+    const openIcon = button.querySelector(".menu-icon-open");
+    const closeIcon = button.querySelector(".menu-icon-close");
+
+    const setOpen = (open: boolean) => {
+      menu.toggleAttribute("hidden", !open);
+      button.setAttribute("aria-expanded", String(open));
+      openIcon?.classList.toggle("hidden", open);
+      closeIcon?.classList.toggle("hidden", !open);
+    };
+
+    button.addEventListener("click", () => {
+      setOpen(menu.hasAttribute("hidden"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hasAttribute("hidden")) setOpen(false);
+    });
+  }
+</script>
